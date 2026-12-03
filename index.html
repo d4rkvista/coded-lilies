@@ -72,14 +72,14 @@ function line(a, b, c, al0, al1, buf = HAIR) {
 const PAL = {
   lily: { deep: [.70, .03, .28], mid: [.93, .16, .47], edge: [.99, .66, .84], rib: [.80, .88, .26],
           speck: [.40, .01, .12], hair: [.96, .88, 1], sp: 1 },
-  wilt: { deep: [.72, .44, .50], mid: [.86, .62, .66], edge: [.95, .84, .86], rib: [.76, .82, .34],
-          speck: [.55, .25, .30], hair: [.95, .90, .95], sp: .35 },
+  wilt: { deep: [.60, .66, .20], mid: [.80, .80, .34], edge: [.80, .52, .62], rib: [.70, .74, .26],
+          speck: [.42, .38, .14], hair: [.95, .90, .92], sp: .3, e0: .45 },   // olive with dusty-mauve rims
 };
 
 function petalCol(P, s, t, w, L, pid) {
   const at = Math.abs(t);
   let c = mix(P.deep, P.mid, Math.min(1, sstep(0, .7, at) * .6 + s * .45));
-  c = mix(c, P.edge, sstep(.8, 1, at) * .75);
+  c = mix(c, P.edge, sstep(P.e0 ?? .8, 1, at) * .75);
   const rib = (1 - sstep(.05, .24, at)) * (1 - sstep(.2, .72, s));      // yellow-green nectar stripe
   c = mix(c, P.rib, rib * .92);
   c = mix(c, P.rib, (1 - sstep(0, .14, s)) * .55);
@@ -293,7 +293,7 @@ function buildScene() {
     return addStem(f.c, back, root, 0.022);
   });
   addBud(bud.c, bud.a, bud.L);
-  addLily(wilt.c, wilt.a, wilt.L, { pal: 'wilt', th0: .12, th1: .55, wScale: .95, cup: .5 , stamens: false });
+  addLily(wilt.c, wilt.a, wilt.L, { pal: 'wilt', th0: .2, th1: .85, wScale: .95, cup: .3, stamens: false });
   for (const f of F) addLily(f.c, f.a, f.L);
   addLeafOn(stems[4], 0.42, 0.85);   // bud stem
   addLeafOn(stems[0], 0.55, 0.85);   // top lily
